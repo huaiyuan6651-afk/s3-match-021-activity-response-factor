@@ -213,6 +213,14 @@ class TestEvidenceText:
         )
         assert "活跃" in text and "签到" in text and "互动" in text
 
+    def test_activity_text_source_labels_pinned(self):
+        # Source labels must match the work-order example style
+        # ("来源：活动签到") and the daily-summary feed attribution.
+        text = activity_evidence_text(
+            activity_factor(MockActivityReader(), "C-003").evidence
+        )
+        assert "来源：会员活跃日汇总、活动签到" in text
+
     def test_response_text_matches_counts_20_samples(self):
         reader = MockResponseReader()
         res = responsiveness_factor(reader, "C-002")  # 16/20 accepted

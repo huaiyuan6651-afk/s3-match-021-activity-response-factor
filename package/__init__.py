@@ -12,7 +12,7 @@ Two factors for candidate companies in the member-space matching engine:
    accepting connection requests within 7 days over the last 180 days.
    Prior mean 0.5, prior strength 5 (pseudo counts: 2.5 accepted,
    2.5 total). Requires at least MIN_RESPONSE_SAMPLES observed requests,
-   otherwise the factor is None and no evidence text is generated.
+   otherwise the factor is None.
 
 Final factor value = 0.6 * activity + 0.4 * responsiveness.
 
